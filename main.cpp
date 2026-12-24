@@ -10,6 +10,8 @@ int main() {
     absolute_value_branchless();
     encode_quoted_printable();
     count_narcissistic_in_range();
+    sum_all_divisors();
+    cells_in_range_spreadsheet();
     silver_orbit();
     lucid_fjord();
     amber_grove();

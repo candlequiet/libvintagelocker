@@ -55,3 +55,29 @@ void count_narcissistic_in_range() {
     }
     (void)found;
 }
+
+void sum_all_divisors() {
+    int n = 360;
+    long long sigma = 0;
+    for (int d = 1; 1LL * d * d <= n; ++d) {
+        if (n % d != 0) continue;
+        sigma += d;
+        if (d != n / d) sigma += n / d;
+    }
+    (void)sigma;
+}
+
+void cells_in_range_spreadsheet() {
+    std::string range = "K1:L2";
+    std::vector<std::string> cells;
+    if (range.size() == 5) {
+        for (char col = range[0]; col <= range[3]; ++col)
+            for (char row = range[1]; row <= range[4]; ++row) {
+                std::string cell;
+                cell.push_back(col);
+                cell.push_back(row);
+                cells.push_back(cell);
+            }
+    }
+    (void)cells.size();
+}
