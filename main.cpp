@@ -12,6 +12,8 @@ int main() {
     count_narcissistic_in_range();
     sum_all_divisors();
     cells_in_range_spreadsheet();
+    test_point_on_segment();
+    count_quadratic_residues();
     silver_orbit();
     lucid_fjord();
     amber_grove();

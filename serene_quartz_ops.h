@@ -7,3 +7,5 @@ void encode_quoted_printable();
 void count_narcissistic_in_range();
 void sum_all_divisors();
 void cells_in_range_spreadsheet();
+void test_point_on_segment();
+void count_quadratic_residues();

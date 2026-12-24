@@ -81,3 +81,29 @@ void cells_in_range_spreadsheet() {
     }
     (void)cells.size();
 }
+
+void test_point_on_segment() {
+    long long ax = 1, ay = 1, bx = 7, by = 4;
+    long long queries[3][2] = {{3, 2}, {5, 3}, {9, 5}};
+    int on_segment = 0;
+    for (int q = 0; q < 3; ++q) {
+        long long px = queries[q][0], py = queries[q][1];
+        long long cross = (bx - ax) * (py - ay) - (by - ay) * (px - ax);
+        bool within = px >= (ax < bx ? ax : bx) && px <= (ax > bx ? ax : bx) &&
+                      py >= (ay < by ? ay : by) && py <= (ay > by ? ay : by);
+        if (cross == 0 && within) {
+            ++on_segment;
+        }
+    }
+    int result = on_segment;
+    (void)result;
+}
+
+void count_quadratic_residues() {
+    int p = 29;
+    std::vector<char> seen(static_cast<std::size_t>(p), 0);
+    for (int x = 1; x < p; ++x) seen[static_cast<std::size_t>(x * x % p)] = 1;
+    int residues = 0;
+    for (char flag : seen) residues += flag;
+    (void)residues;
+}
