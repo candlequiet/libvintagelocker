@@ -1,0 +1,17 @@
+#include "serene_quartz_ops.h"
+
+extern "C" int golden_thorn();
+extern "C" void silver_orbit();
+extern "C" void lucid_fjord();
+extern "C" void amber_grove();
+
+int main() {
+    alternate_sum();
+    absolute_value_branchless();
+    encode_quoted_printable();
+    count_narcissistic_in_range();
+    silver_orbit();
+    lucid_fjord();
+    amber_grove();
+    return golden_thorn();
+}
