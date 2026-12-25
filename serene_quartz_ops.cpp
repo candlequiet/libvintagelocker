@@ -67,21 +67,6 @@ void sum_all_divisors() {
     (void)sigma;
 }
 
-void cells_in_range_spreadsheet() {
-    std::string range = "K1:L2";
-    std::vector<std::string> cells;
-    if (range.size() == 5) {
-        for (char col = range[0]; col <= range[3]; ++col)
-            for (char row = range[1]; row <= range[4]; ++row) {
-                std::string cell;
-                cell.push_back(col);
-                cell.push_back(row);
-                cells.push_back(cell);
-            }
-    }
-    (void)cells.size();
-}
-
 void test_point_on_segment() {
     long long ax = 1, ay = 1, bx = 7, by = 4;
     long long queries[3][2] = {{3, 2}, {5, 3}, {9, 5}};
