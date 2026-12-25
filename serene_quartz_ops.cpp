@@ -123,3 +123,42 @@ void longest_increasing_subsequence_dp() {
     (void)best;
     (void)ending_at_best;
 }
+
+void pancake_sort_flips() {
+    int stack[7] = {3, 6, 1, 7, 4, 2, 5};
+    int flips = 0;
+    for (int size = 7; size > 1; --size) {
+        int best = 0;
+        for (int i = 1; i < size; ++i) if (stack[i] > stack[best]) best = i;
+        if (best == size - 1) continue;
+        if (best > 0) {
+            for (int l = 0, r = best; l < r; ++l, --r) { int t = stack[l]; stack[l] = stack[r]; stack[r] = t; }
+            ++flips;
+        }
+        for (int l = 0, r = size - 1; l < r; ++l, --r) { int t = stack[l]; stack[l] = stack[r]; stack[r] = t; }
+        ++flips;
+    }
+    (void)flips;
+    (void)stack[6];
+}
+
+void count_distinct_after_sort() {
+    std::vector<int> data = {8, 3, 8, 1, 5, 3, 9, 1, 7, 5, 5};
+    for (std::size_t gap = data.size() / 2; gap > 0; gap /= 2) {
+        for (std::size_t i = gap; i < data.size(); ++i) {
+            int key = data[i];
+            std::size_t j = i;
+            while (j >= gap && data[j - gap] > key) { data[j] = data[j - gap]; j -= gap; }
+            data[j] = key;
+        }
+    }
+    int distinct = data.empty() ? 0 : 1;
+    int most_repeated = 0, run = 1;
+    for (std::size_t i = 1; i < data.size(); ++i) {
+        if (data[i] != data[i - 1]) { ++distinct; run = 1; }
+        else ++run;
+        if (run > most_repeated) most_repeated = run;
+    }
+    (void)distinct;
+    (void)most_repeated;
+}

@@ -15,6 +15,8 @@ int main() {
     count_quadratic_residues();
     cells_in_range_spreadsheet();
     longest_increasing_subsequence_dp();
+    pancake_sort_flips();
+    count_distinct_after_sort();
     silver_orbit();
     lucid_fjord();
     amber_grove();
