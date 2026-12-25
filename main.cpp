@@ -13,6 +13,8 @@ int main() {
     sum_all_divisors();
     test_point_on_segment();
     count_quadratic_residues();
+    cells_in_range_spreadsheet();
+    longest_increasing_subsequence_dp();
     silver_orbit();
     lucid_fjord();
     amber_grove();

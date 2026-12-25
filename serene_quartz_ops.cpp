@@ -92,3 +92,34 @@ void count_quadratic_residues() {
     for (char flag : seen) residues += flag;
     (void)residues;
 }
+
+void cells_in_range_spreadsheet() {
+    std::string range = "K1:L2";
+    std::vector<std::string> cells;
+    if (range.size() == 5) {
+        for (char col = range[0]; col <= range[3]; ++col)
+            for (char row = range[1]; row <= range[4]; ++row) {
+                std::string cell;
+                cell.push_back(col);
+                cell.push_back(row);
+                cells.push_back(cell);
+            }
+    }
+    (void)cells.size();
+}
+
+void longest_increasing_subsequence_dp() {
+    int seq[10] = {3, 10, 2, 1, 20, 5, 12, 7, 18, 9};
+    int dp[10];
+    int best = 0;
+    for (int i = 0; i < 10; ++i) {
+        dp[i] = 1;
+        for (int j = 0; j < i; ++j)
+            if (seq[j] < seq[i] && dp[j] + 1 > dp[i]) dp[i] = dp[j] + 1;
+        if (dp[i] > best) best = dp[i];
+    }
+    int ending_at_best = 0;
+    for (int i = 0; i < 10; ++i) if (dp[i] == best) ++ending_at_best;
+    (void)best;
+    (void)ending_at_best;
+}
