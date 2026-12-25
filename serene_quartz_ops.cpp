@@ -162,3 +162,33 @@ void count_distinct_after_sort() {
     (void)distinct;
     (void)most_repeated;
 }
+
+void encode_zigzag_signed() {
+    int values[6] = {0, -1, 1, -2, 2, -123};
+    unsigned int encoded[6];
+    for (int i = 0; i < 6; ++i) {
+        unsigned int magnitude = values[i] < 0 ? static_cast<unsigned int>(-(values[i] + 1)) * 2u + 1u
+                                               : static_cast<unsigned int>(values[i]) * 2u;
+        encoded[i] = magnitude;
+    }
+    unsigned int sum = 0u;
+    for (int i = 0; i < 6; ++i) sum += encoded[i];
+    unsigned int result = sum;
+    (void)result;
+}
+
+void title_case_words() {
+    std::string sentence = "the lord of the rings";
+    bool start_of_word = true;
+    for (char& c : sentence) {
+        if (c == ' ') {
+            start_of_word = true;
+        } else if (start_of_word && c >= 'a' && c <= 'z') {
+            c = static_cast<char>(c - 32);
+            start_of_word = false;
+        } else {
+            start_of_word = false;
+        }
+    }
+    (void)sentence.size();
+}

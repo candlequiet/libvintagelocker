@@ -17,6 +17,8 @@ int main() {
     longest_increasing_subsequence_dp();
     pancake_sort_flips();
     count_distinct_after_sort();
+    encode_zigzag_signed();
+    title_case_words();
     silver_orbit();
     lucid_fjord();
     amber_grove();
