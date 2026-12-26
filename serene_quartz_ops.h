@@ -9,7 +9,6 @@ void sum_all_divisors();
 void test_point_on_segment();
 void count_quadratic_residues();
 void cells_in_range_spreadsheet();
-void longest_increasing_subsequence_dp();
 void pancake_sort_flips();
 void count_distinct_after_sort();
 void encode_zigzag_signed();

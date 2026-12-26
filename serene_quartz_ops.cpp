@@ -108,22 +108,6 @@ void cells_in_range_spreadsheet() {
     (void)cells.size();
 }
 
-void longest_increasing_subsequence_dp() {
-    int seq[10] = {3, 10, 2, 1, 20, 5, 12, 7, 18, 9};
-    int dp[10];
-    int best = 0;
-    for (int i = 0; i < 10; ++i) {
-        dp[i] = 1;
-        for (int j = 0; j < i; ++j)
-            if (seq[j] < seq[i] && dp[j] + 1 > dp[i]) dp[i] = dp[j] + 1;
-        if (dp[i] > best) best = dp[i];
-    }
-    int ending_at_best = 0;
-    for (int i = 0; i < 10; ++i) if (dp[i] == best) ++ending_at_best;
-    (void)best;
-    (void)ending_at_best;
-}
-
 void pancake_sort_flips() {
     int stack[7] = {3, 6, 1, 7, 4, 2, 5};
     int flips = 0;

@@ -14,7 +14,6 @@ int main() {
     test_point_on_segment();
     count_quadratic_residues();
     cells_in_range_spreadsheet();
-    longest_increasing_subsequence_dp();
     pancake_sort_flips();
     count_distinct_after_sort();
     encode_zigzag_signed();
