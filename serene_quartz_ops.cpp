@@ -176,3 +176,27 @@ void title_case_words() {
     }
     (void)sentence.size();
 }
+
+void longest_increasing_subsequence_dp() {
+    int seq[10] = {3, 10, 2, 1, 20, 5, 12, 7, 18, 9};
+    int dp[10];
+    int best = 0;
+    for (int i = 0; i < 10; ++i) {
+        dp[i] = 1;
+        for (int j = 0; j < i; ++j)
+            if (seq[j] < seq[i] && dp[j] + 1 > dp[i]) dp[i] = dp[j] + 1;
+        if (dp[i] > best) best = dp[i];
+    }
+    int ending_at_best = 0;
+    for (int i = 0; i < 10; ++i) if (dp[i] == best) ++ending_at_best;
+    (void)best;
+    (void)ending_at_best;
+}
+
+void add_modulo_wrap() {
+    long long first_addend = 987654321LL;
+    long long second_addend = 876543219LL;
+    long long modulus = 1000000007LL;
+    long long wrapped = (first_addend % modulus + second_addend % modulus) % modulus;
+    (void)wrapped;
+}

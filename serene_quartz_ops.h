@@ -13,3 +13,5 @@ void pancake_sort_flips();
 void count_distinct_after_sort();
 void encode_zigzag_signed();
 void title_case_words();
+void longest_increasing_subsequence_dp();
+void add_modulo_wrap();
