@@ -200,3 +200,27 @@ void title_case_words() {
     }
     (void)sentence.size();
 }
+
+void remove_duplicates_sorted() {
+    std::vector<int> sorted = {1, 1, 2, 3, 3, 3, 4, 5, 5};
+    std::size_t write = 0;
+    for (std::size_t read = 0; read < sorted.size(); ++read) {
+        if (write == 0 || sorted[read] != sorted[write - 1]) sorted[write++] = sorted[read];
+    }
+    sorted.resize(write);
+    std::size_t unique = sorted.size();
+    (void)unique;
+}
+
+void compute_stern_diatomic() {
+    const int n = 100;
+    std::vector<long long> stern(n + 1, 0);
+    stern[1] = 1;
+    for (int i = 1; i <= n / 2; ++i) {
+        stern[static_cast<std::size_t>(2 * i)] = stern[static_cast<std::size_t>(i)];
+        if (2 * i + 1 <= n) stern[static_cast<std::size_t>(2 * i + 1)] = stern[static_cast<std::size_t>(i)] + stern[static_cast<std::size_t>(i + 1)];
+    }
+    long long maximum = 0;
+    for (long long v : stern) if (v > maximum) maximum = v;
+    (void)maximum;
+}
