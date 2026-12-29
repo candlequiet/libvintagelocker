@@ -18,10 +18,8 @@ int main() {
     count_distinct_after_sort();
     encode_zigzag_signed();
     add_modulo_wrap();
-    longest_increasing_subsequence_dp();
     title_case_words();
     remove_duplicates_sorted();
-    compute_stern_diatomic();
     silver_orbit();
     lucid_fjord();
     amber_grove();

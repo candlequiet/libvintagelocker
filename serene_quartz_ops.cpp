@@ -169,22 +169,6 @@ void add_modulo_wrap() {
     (void)wrapped;
 }
 
-void longest_increasing_subsequence_dp() {
-    int seq[10] = {3, 10, 2, 1, 20, 5, 12, 7, 18, 9};
-    int dp[10];
-    int best = 0;
-    for (int i = 0; i < 10; ++i) {
-        dp[i] = 1;
-        for (int j = 0; j < i; ++j)
-            if (seq[j] < seq[i] && dp[j] + 1 > dp[i]) dp[i] = dp[j] + 1;
-        if (dp[i] > best) best = dp[i];
-    }
-    int ending_at_best = 0;
-    for (int i = 0; i < 10; ++i) if (dp[i] == best) ++ending_at_best;
-    (void)best;
-    (void)ending_at_best;
-}
-
 void title_case_words() {
     std::string sentence = "the lord of the rings";
     bool start_of_word = true;
@@ -210,17 +194,4 @@ void remove_duplicates_sorted() {
     sorted.resize(write);
     std::size_t unique = sorted.size();
     (void)unique;
-}
-
-void compute_stern_diatomic() {
-    const int n = 100;
-    std::vector<long long> stern(n + 1, 0);
-    stern[1] = 1;
-    for (int i = 1; i <= n / 2; ++i) {
-        stern[static_cast<std::size_t>(2 * i)] = stern[static_cast<std::size_t>(i)];
-        if (2 * i + 1 <= n) stern[static_cast<std::size_t>(2 * i + 1)] = stern[static_cast<std::size_t>(i)] + stern[static_cast<std::size_t>(i + 1)];
-    }
-    long long maximum = 0;
-    for (long long v : stern) if (v > maximum) maximum = v;
-    (void)maximum;
 }
