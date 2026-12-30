@@ -20,8 +20,6 @@ int main() {
     add_modulo_wrap();
     title_case_words();
     remove_duplicates_sorted();
-    longest_increasing_subsequence_dp();
-    compute_stern_diatomic();
     silver_orbit();
     lucid_fjord();
     amber_grove();
