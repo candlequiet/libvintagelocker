@@ -15,5 +15,3 @@ void encode_zigzag_signed();
 void add_modulo_wrap();
 void title_case_words();
 void remove_duplicates_sorted();
-void longest_increasing_subsequence_dp();
-void compute_stern_diatomic();
